@@ -688,6 +688,7 @@
   text-decoration: none;
   text-shadow: 1px 1px 4px #272727af;
   border-radius: 10px;
+  font-size: 0.80em;
   font-family: "Amarante", sans-serif;
   font-weight: bold;
   border: 1px solid #505a29;
@@ -764,12 +765,14 @@
     color: #7f8366;
     font-family: "Amarante";
     font-size: 12px;
+    font-size: 0.80em;
     transition: 0.2s ease;
+    display: inline-block;
 
     a:link{color:#576420}
     a:visited{color:#242817}
-    a:hover{color:#c9b99f}
-    a:active{color:#242817} /* during click */
+    a:hover{color:#9d825d}
+    a:active{color:#242817}
 
     a[href^="mailto:alexjr.naz@gmail.com"]{
         font-weight: bold;
@@ -778,8 +781,12 @@
     }
 }
 
+#dirMail:hover {
+    transform: scale(1.10);
+}
+
 #dirMail:active {
-  transform: scale(0.90);
+    transform: scale(0.90);
 }
 
 /* Stack vertically on smaller screens: image on top, inputs below */
@@ -927,7 +934,7 @@ nav ul li a:active {
 .burger {
     display: none;
     z-index: 150;
-    width: 25px;
+    width: 26px;
     height: 23.6px;
     position: relative;
     cursor: pointer;
@@ -937,8 +944,8 @@ nav ul li a:active {
 .line {
   position: absolute;
   left: 0;
-  width: 25px;
-  height: 1.6px;
+  width: 26px;
+  height: 2px;
   background: #fff;
   
 }
