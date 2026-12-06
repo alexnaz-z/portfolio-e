@@ -79,6 +79,11 @@ nav {
     }
 }
 
+nav img {
+    height: 40%;
+    width: auto;
+}
+
 .logo {
     font-size: 20px;
     letter-spacing: 20px;
@@ -176,7 +181,7 @@ nav a {
     display: none;
     z-index: 150;
     width: 26px;
-    height: 23.6px;
+    height: 24px;
     position: relative;
     cursor: pointer;
     /* background-color: #3d4328; */
@@ -185,18 +190,23 @@ nav a {
 .line {
     position: absolute;
     left: 0;
+    top: 11px;
+    /* Both lines share the exact center anchor */
     width: 26px;
-    height: 2px;
+    height: 1.8px;
     background: #fff;
-
+    will-change: transform;
+    /* Keeps both lines on the GPU layer at rest */
 }
 
 .line1 {
-    top: 7px;
+    transform: translateY(-4px);
+    /* Equivalent to top: 7px */
 }
 
 .line2 {
-    top: 15px;
+    transform: translateY(4px);
+    /* Equivalent to top: 15px */
 }
 
 /* OPEN */
@@ -213,26 +223,42 @@ nav a {
 }
 
 @keyframes mergeTop {
+    from {
+        transform: translateY(-4px);
+    }
+
     to {
-        top: 11px;
+        transform: translateY(0);
     }
 }
 
 @keyframes mergeBottom {
+    from {
+        transform: translateY(4px);
+    }
+
     to {
-        top: 11px;
+        transform: translateY(0);
     }
 }
 
 @keyframes rotateTop {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
     to {
-        transform: rotate(45deg);
+        transform: translateY(0) rotate(45deg);
     }
 }
 
 @keyframes rotateBottom {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
     to {
-        transform: rotate(-45deg);
+        transform: translateY(0) rotate(-45deg);
     }
 }
 
@@ -251,45 +277,41 @@ nav a {
 
 @keyframes resetRotateTop {
     from {
-        top: 11px;
-        transform: rotate(45deg);
+        transform: translateY(0) rotate(45deg);
     }
 
     to {
-        top: 11px;
-        transform: rotate(0deg);
+        transform: translateY(0) rotate(0deg);
     }
 }
 
 @keyframes resetRotateBottom {
     from {
-        top: 11px;
-        transform: rotate(-45deg);
+        transform: translateY(0) rotate(-45deg);
     }
 
     to {
-        top: 11px;
-        transform: rotate(0deg);
+        transform: translateY(0) rotate(0deg);
     }
 }
 
 @keyframes moveTopBack {
     from {
-        top: 11px;
+        transform: translateY(0);
     }
 
     to {
-        top: 7px;
+        transform: translateY(-4px);
     }
 }
 
 @keyframes moveBottomBack {
     from {
-        top: 11px;
+        transform: translateY(0);
     }
 
     to {
-        top: 15px;
+        transform: translateY(4px);
     }
 }
 
@@ -357,29 +379,36 @@ nav a {
 
 /* HOME PAGE */
 .hero {
-    min-height: 100vh;
+    /* min-height: 100vh; */
+    padding-top: 160px;
+    padding-bottom: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
     /* background-color: #873f2b; */
     background: radial-gradient(circle at 50% 50%, #954833, #6d2708);
-    padding-inline: clamp(0px, 22vw - 100px, 30%);
+    /* padding-inline: clamp(0px, 22vw - 100px, 30%); */
     border-bottom: 2px solid rgb(116, 86, 10);
 }
 
 .hero-container {
     width: 100%;
-    display: flex;
+    display: grid;
+    grid-template-columns: 12fr 8fr;
+    grid-template-areas: "content image";
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
     gap: clamp(15px, 4vw, 50px);
     max-width: 1060px;
+    margin-inline: 30px;
+    padding-inline: 20px;
 }
 
 /* LEFT COLUMN: IMAGE */
 .hero-image {
-    flex: 8;
+    grid-area: image;
+    /* flex: 8; */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -390,7 +419,7 @@ nav a {
 .hero-image img {
     width: 100%;
     max-width: 350px;
-    aspect-ratio: 1 / 1.2;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
     border: 4px inset #b87333;
@@ -399,12 +428,14 @@ nav a {
 
 /* RIGHT COLUMN: CONTENT */
 .hero-content {
-    flex: 12;
+    grid-area: content;
+    /* flex: 12; */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
     text-align: left;
+    width: 100%;
     /* background-color: #404720; */
 }
 
@@ -412,15 +443,18 @@ nav a {
     color: #d4af37;
     letter-spacing: 4px;
     font-size: 12px;
+    font-size: clamp(0.7rem, 1vw, 0.8rem);
     margin-bottom: 25px;
     font-family: "Lexend";
 }
 
-h1 {
+.hero-content h1 {
     color: #fdca94d4;
     font-family: "Amarante";
-    font-size: clamp(45px, 5vw, 70px);
+    /* font-size: clamp(45px, 5vw, 78px); */
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
     line-height: 1.1;
+    /* text-shadow: 6px 10px 16px rgba(27, 27, 27, 0.127); */
     margin-bottom: 25px;
 }
 
@@ -433,8 +467,59 @@ h1 span {
     color: #dfc7b8;
     max-width: 100;
     line-height: 1.8;
+    padding-top: 15px;
     margin-bottom: 20px;
     font-family: "Lexend";
+    font-size: 1rem;
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    border-top: 1px solid #876c4f;
+}
+
+#btnContainer {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: start;
+    /* background: #000; */
+    gap: 30px;
+    height: auto;
+    width: 100%;
+}
+
+.resume {
+    display: inline-block;
+    padding-block: 15px;
+    font-family: "GeistMono", sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.9rem, 1vw, 1.1rem);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-shadow: 2px 2px 10px rgba(33, 33, 33, 0.836);
+    color: #e9c39b;
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    i {
+        display: inline-block;
+        transform: rotate(90deg);
+        transition: transform 0.3s ease;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .resume:hover {
+        color: #fff;
+        transform: translateY(-5px);
+
+        /* i {
+            transform: rotate(90deg) scale(1.10);
+        } */
+    }
+}
+
+.resume:active {
+    transform: scale(0.90);
 }
 
 
@@ -442,7 +527,6 @@ h1 span {
 .btn {
     position: relative;
     display: inline-block;
-    margin-top: 20px;
     padding: 15px 30px;
     padding: 15px 25px 15px 30px;
     text-decoration: none;
@@ -455,7 +539,7 @@ h1 span {
 
     background: linear-gradient(45deg, #eab76a, #fde2ba);
     color: #ffd7ab;
-    filter: drop-shadow(0 4px 8px #41271d);
+    filter: drop-shadow(2px 4px 8px #41271dbb);
     overflow: hidden;
     z-index: 1;
     transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
@@ -505,6 +589,70 @@ h1 span {
 
 
 
+/* MID SCREEN RESPONSIVENESS */
+@media (max-width: 700px) {
+
+    .hero {
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+
+    .hero-container {
+        /* flex-direction: column; */
+        /* gap: 40px; */
+        margin-inline: 30px;
+        /* background-color: #5d3737; */
+        grid-template-columns: 1fr;
+        grid-template-areas: "image"
+            "content";
+    }
+
+    .hero-image img {
+        max-width: 220px;
+        aspect-ratio: 1 / 1;
+    }
+/* 
+    .hero-content {
+        align-items: center;
+        text-align: center;
+
+    } */
+
+    .subtitle {
+        margin-top: 10px;
+        /* margin-bottom: 15px; */
+        text-align: center;
+        width: 100%;
+    }
+
+    .description {
+        text-align: start;
+        margin-top: 10px;
+        max-width: 530px;
+        align-self: center;
+        text-align: center;
+        /* background-color: #282e17; */
+    }
+
+    #btnContainer {
+        gap: 15px;
+        justify-content: center;
+        /* background-color: #fff; */
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+        max-width: 400px;
+        text-align: center;
+        width: 100%;
+        align-self: center;
+        /* background-color: #3f1515; */
+        margin-bottom: 10px;
+    }
+
+}
+
+
 
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 600px) {
@@ -528,31 +676,11 @@ h1 span {
         display: flex;
     }
 
-    .hero {
-        min-height: auto;
+    .hero-container{
+        padding-inline: 0;
+        margin-inline: 20px;
     }
-
-    .hero-container {
-        flex-direction: column;
-        /* gap: 40px; */
-        padding-inline: 25px;
-        padding-top: 100px;
-        padding-bottom: 60px;
-    }
-
-    .hero-image img {
-        max-width: 200px;
-        aspect-ratio: 1 / 1;
-    }
-
-    .hero-content {
-        align-items: center;
-        text-align: center;
-    }
-
-
 }
-
 
 
 
@@ -1535,10 +1663,12 @@ img {
 
 /* remove blue transparent block on clickables for mobile*/
 .logo-link,
+nav img,
 .burger,
 nav ul li a,
 .mobile-overlay ul li a,
 .btn,
+.resume,
 #section1 .certificate-card,
 .postcard-form button,
 #dirMail,
