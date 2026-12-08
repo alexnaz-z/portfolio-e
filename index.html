@@ -25,8 +25,8 @@
         <ul>
             <!-- <li><a href="#home" class="active">Home</a></li> -->
             <li><a href="#home">01<span>Home</span></a></li>
-            <li><a href="#section1">02<span>About</span></a></li>
-            <li><a href="#section2">03<span>Contact</span></a></li>
+            <li><a href="#about">02<span>About</span></a></li>
+            <li><a href="#contact">03<span>Contact</span></a></li>
         </ul>
 
         <div class="burger" id="menuTogglebg" aria-label="Open menu" aria-expanded="false" role="button" tabindex="0">
@@ -38,8 +38,8 @@
         <div class="mobile-overlay" id="mobileOverlay">
             <ul>
                 <li><a href="#home">01<span>Home</span></a></li>
-                <li><a href="#section1">02<span>About</span></a></li>
-                <li><a href="#section2">03<span>Contact</span></a></li>
+                <li><a href="#about">02<span>About</span></a></li>
+                <li><a href="#contact">03<span>Contact</span></a></li>
             </ul>
         </div>
     </nav>
@@ -65,8 +65,15 @@
                 </p>
 
                 <div id="btnContainer">
-                    <a href="#section2" class="btn">CONTACT ME<i class="fa-solid fa-arrow-right-long"></i></a>
-                    <a href="#section1" class="resume"><i class="fa-solid fa-arrow-right-to-bracket"></i> Résumé.pdf</a>
+                    <a href="#contact" class="btn">CONTACT ME<i class="fa-solid fa-arrow-right-long"></i></a>
+                    <a href="" class="resume" id="resumeBtn"><i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        Résumé.pdf</a>
+                </div>
+
+                <!-- Toast container -->
+                <div id="toast" class="toast">
+                    <i class="fa-regular fa-hourglass"></i>
+                    <span>Résumé coming soon!</span>
                 </div>
             </div>
 
@@ -75,7 +82,7 @@
 
 
 
-    <div id="section1">
+    <div id="about">
 
         <!-- ABOUT -->
         <div class="about">
@@ -273,7 +280,7 @@
     </div>
 
 
-    <div id="section2">
+    <div id="contact">
         <div id="letter">
 
             <div class="head-stamp">
@@ -287,15 +294,20 @@
                 </div>
             </div>
 
-            <form class="postcard-form">
+            <form class="postcard-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="ace2045b-aa24-4720-8f5e-ecd47bead708">
+
                 <label for="name">Name</label>
-                <input id="name" type="text" placeholder="Y/N" required>
+                <input id="name" name="name" type="text" placeholder="Y/N" required>
 
                 <label for="email">Email</label>
-                <input id="email" type="email" placeholder="you@example.com" required>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
 
                 <label for="message">Message</label>
-                <textarea id="message" rows="4" placeholder="Write your postcard message..."></textarea>
+                <textarea id="message" name="message" rows="4" placeholder="Write your postcard message..."></textarea>
+
+                <!-- Optional: Anti-spam honeypot field -->
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
                 <div id="sendCont">
                     <button type="submit">Send postcard <i class="fa-solid fa-paper-plane"></i></button>
@@ -306,7 +318,16 @@
         </div>
     </div>
 
-
+    <!-- POSTCARD BTN TOAST -->
+    <div id="postcardToast" class="toast-overlay" aria-hidden="true">
+        <div class="toast-box" role="status">
+            <button type="button" class="toast-close" aria-label="Close notification"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="toast-gif"></div>
+            <p class="toast-message">Your postcard is on its way! Thanks for reaching out.</p>
+            <div class="toast-progress"></div>
+        </div>
+    </div>
 
     <footer>
         <div class="footer-content">
