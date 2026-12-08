@@ -18,7 +18,7 @@ if (menuToggle) {
 
 // SCROLL NAVIGATION
 
-const sections = document.querySelectorAll("#home, #section1, #section2");
+const sections = document.querySelectorAll("#home, #about, #contact");
 const navLinks = document.querySelectorAll("nav ul li a, .mobile-overlay ul li a");
 
 function updateActiveLink() {
@@ -184,3 +184,100 @@ mobileLinks.forEach(link => {
 
 });
 
+
+
+// RESUME TOAST
+
+const resumeBtn = document.getElementById("resumeBtn");
+const toast = document.getElementById("toast");
+let toastTimeout;
+
+resumeBtn.addEventListener("click", (e) => {
+    e.preventDefault(); // Stops the link from jumping to #about
+
+    // Show the toast
+    toast.classList.add("show");
+
+    // Reset timer if clicked multiple times quickly
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000); // Hides after 3 seconds
+});
+
+
+
+// // CLEAR FORM
+// const postcardForm = document.querySelector('.postcard-form');
+
+// postcardForm.addEventListener('submit', async (e) => {
+//     e.preventDefault(); // Blocks the redirect to Web3Forms' branded page
+
+//     const response = await fetch('https://api.web3forms.com/submit', {
+//         method: 'POST',
+//         body: new FormData(postcardForm)
+//     });
+
+//     if (response.ok) {
+//         postcardForm.reset(); // Clears the inputs while keeping the user on your site
+//     }
+// });
+
+
+
+(() => {
+    const postcardForm = document.querySelector('.postcard-form');
+    const toastOverlay = document.getElementById('postcardToast');
+    const toastCloseBtn = toastOverlay.querySelector('.toast-close');
+    const toastProgress = toastOverlay.querySelector('.toast-progress');
+
+    let postcardToastTimer;
+
+    function showPostcardToast() {
+        clearTimeout(postcardToastTimer);
+
+        // Restart the 5s progress bar animation cleanly if triggered more than once
+        toastProgress.style.animation = 'none';
+        toastProgress.offsetHeight; // Forces browser reflow
+        toastProgress.style.animation = '';
+
+        toastOverlay.classList.add('show');
+        toastOverlay.setAttribute('aria-hidden', 'false');
+
+        postcardToastTimer = setTimeout(hidePostcardToast, 5000);
+    }
+
+    function hidePostcardToast() {
+        clearTimeout(postcardToastTimer);
+        toastOverlay.classList.remove('show');
+        toastOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    toastCloseBtn.addEventListener('click', hidePostcardToast);
+
+    toastOverlay.addEventListener('click', (e) => {
+        if (e.target === toastOverlay) hidePostcardToast();
+    });
+
+    postcardForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(postcardForm);
+        const json = JSON.stringify(Object.fromEntries(formData));
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: json
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            postcardForm.reset();
+            showPostcardToast();
+        }
+    });
+})();
