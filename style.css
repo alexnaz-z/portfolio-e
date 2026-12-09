@@ -543,7 +543,7 @@ nav a {
         }
 
         &:hover i {
-            transform: translateY(-2px) translateX(2px) rotate(0deg) scale(2);
+            transform: translateY(-2px) translateX(5px) rotate(0deg) scale(2) ;
             /* font-weight: bold; */
         }
 
@@ -1517,10 +1517,6 @@ nav a {
             color: #242817;
         }
 
-        &:hover {
-            color: #9d825d;
-        }
-
         &:active {
             color: #242817;
         }
@@ -1529,6 +1525,7 @@ nav a {
     @media (hover: hover) and (pointer: fine) {
         &:hover {
             transform: scale(1.10);
+            color: #9d825d;
         }
     }
 
